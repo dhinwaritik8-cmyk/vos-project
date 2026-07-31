@@ -57,7 +57,7 @@ export default function LeadStats({
 
   return (
     <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-      {stats.map((item) => {
+      {stats.map((item:any)=> {
         const Icon = item.icon;
 
         return (

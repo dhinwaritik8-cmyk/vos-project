@@ -89,7 +89,7 @@ export default function FeaturedProjects() {
         <div className="mt-16 grid gap-8 lg:grid-cols-3">
 
 
-          {projects.map((project)=>(
+          {projects.map((project:any)=>(
 
 
             <Link

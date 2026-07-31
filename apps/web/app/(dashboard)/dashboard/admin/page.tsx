@@ -122,7 +122,7 @@ export default function AdminDashboardPage() {
       </header>
 
       <section className="grid gap-5 sm:grid-cols-2 xl:grid-cols-5">
-        {stats.map((item) => (
+        {stats.map((item:any)=> (
           <StatCard
             key={item.key}
             title={item.title}

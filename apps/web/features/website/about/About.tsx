@@ -152,7 +152,7 @@ export default function About({
             <div className="mt-10 grid gap-5 sm:grid-cols-2">
 
 
-              {data.features.map((feature) => (
+              {data.features.map((feature:any)=> (
 
                 <div
                   key={feature}

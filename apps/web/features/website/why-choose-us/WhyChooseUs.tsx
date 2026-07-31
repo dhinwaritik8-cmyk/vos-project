@@ -131,7 +131,7 @@ export default function WhyChooseUs({
           <div className="grid gap-6 sm:grid-cols-2">
 
 
-            {data.map((item) => {
+            {data.map((item:any)=> {
 
 
               const Icon =

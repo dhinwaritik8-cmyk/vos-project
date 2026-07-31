@@ -103,7 +103,7 @@ export default function Navbar({
 
           <div className="hidden items-center gap-8 lg:flex">
 
-            {links.map((link) => (
+            {links.map((link:any)=> (
 
               <Link
                 key={link.name}
@@ -170,7 +170,7 @@ export default function Navbar({
 
           <div className="mt-5 space-y-4 rounded-xl border border-white/10 bg-black/70 p-5 lg:hidden">
 
-            {links.map((link)=>(
+            {links.map((link:any)=>(
 
               <Link
                 key={link.name}

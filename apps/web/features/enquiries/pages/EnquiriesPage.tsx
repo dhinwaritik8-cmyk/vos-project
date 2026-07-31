@@ -89,7 +89,7 @@ const convert =
 
 
       {
-        data.map((item)=>(
+        data.map((item:any)=>(
 
         <tr
         key={item.id}

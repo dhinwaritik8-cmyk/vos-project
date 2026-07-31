@@ -114,7 +114,7 @@ export default function Services({
         <div className="mt-16 grid gap-8 md:grid-cols-2 xl:grid-cols-4">
 
 
-          {data.map((service) => {
+          {data.map((service:any)=> {
 
 
             const Icon =

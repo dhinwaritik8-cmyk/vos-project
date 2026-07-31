@@ -73,7 +73,7 @@ export default function Statistics() {
         <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
 
 
-          {statistics.map((item) => {
+          {statistics.map((item:any)=> {
 
 
             const Icon = item.icon;

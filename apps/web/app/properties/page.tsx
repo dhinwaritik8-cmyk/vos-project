@@ -96,7 +96,7 @@ export default function PropertiesPage() {
           <div className="grid gap-8 lg:grid-cols-3">
 
 
-            {properties.map((property)=>(
+            {properties.map((property:any)=>(
 
 
               <Link

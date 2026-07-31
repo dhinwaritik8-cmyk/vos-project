@@ -40,7 +40,7 @@ const processQueue = (
 )=>{
 
 
-failedQueue.forEach((promise)=>{
+failedQueue.forEach((promise:any)=>{
 
 
 if(error){

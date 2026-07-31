@@ -283,7 +283,7 @@ async function PropertyContent({
             <div className="mt-10 grid gap-5 sm:grid-cols-2">
 
 
-              {property.features.map((feature)=>(
+              {property.features.map((feature:any)=>(
 
                 <div
                   key={feature}

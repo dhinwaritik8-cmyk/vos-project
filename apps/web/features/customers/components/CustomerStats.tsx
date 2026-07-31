@@ -41,7 +41,7 @@ export default function CustomerStats({
 
   return (
     <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-      {cards.map((card) => {
+      {cards.map((card:any)=> {
         const Icon = card.icon;
 
         return (

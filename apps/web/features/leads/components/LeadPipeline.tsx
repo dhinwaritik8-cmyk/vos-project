@@ -21,7 +21,7 @@ export default function LeadPipeline({
 }: Props) {
   return (
     <div className="grid gap-5 xl:grid-cols-6 lg:grid-cols-3 md:grid-cols-2">
-      {columns.map((column) => {
+      {columns.map((column:any)=> {
         const items = leads.filter(
           (lead) => lead.status === column.key
         );
@@ -48,7 +48,7 @@ export default function LeadPipeline({
                 </div>
               )}
 
-              {items.map((lead) => (
+              {items.map((lead:any)=> (
                 <Link
                   key={lead.id}
                   href={`/leads/${lead.id}`}

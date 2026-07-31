@@ -31,7 +31,7 @@ export default function UsersPage() {
   const users = useMemo(() => {
     if (!data) return [];
 
-    return data.filter((user) => {
+    return data.filter((user:any)=> {
       const matchesSearch =
         `${user.firstName} ${user.lastName}`
           .toLowerCase()

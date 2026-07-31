@@ -35,7 +35,7 @@ export default function LeadTable({
                 "Status",
                 "Agent",
                 "Action",
-              ].map((item) => (
+              ].map((item:any)=> (
                 <th
                   key={item}
                   className="p-4 text-left font-semibold text-slate-600"

@@ -69,7 +69,7 @@ export default function LeadActivityAdd({
           onChange={(e) => setType(e.target.value)}
           className="min-h-[44px] w-full rounded-xl border px-4 outline-none focus:border-black"
         >
-          {activityTypes.map((item) => (
+          {activityTypes.map((item:any)=> (
             <option
               key={item}
               value={item}

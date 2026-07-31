@@ -192,7 +192,7 @@ const role = user?.role;
 
         <nav className="space-y-2 p-4">
 
-          {menu.filter((item)=>item.roles?.includes(role || "")).map((item)=>{
+          {menu.filter((item:any)=>item.roles?.includes(role || "")).map((item:any)=>{
 
             const Icon = item.icon;
 

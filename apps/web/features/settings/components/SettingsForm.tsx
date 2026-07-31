@@ -127,7 +127,7 @@ title="Social Media"
 "linkedin",
 "youtube",
 "whatsapp"
-].map((x)=>(
+].map((x:any)=>(
 
 <Field
 key={x}

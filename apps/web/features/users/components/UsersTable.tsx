@@ -46,7 +46,7 @@ export default function UsersTable({
           </thead>
 
           <tbody>
-            {users.map((user) => (
+            {users.map((user:any)=> (
               <tr
                 key={user.id}
                 onClick={() => onSelect(user.id)}

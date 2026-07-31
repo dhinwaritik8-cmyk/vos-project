@@ -237,7 +237,7 @@ value:project.totalArea,
 title:"RERA Status",
 value:project.reraApproved ? "Approved" : "Pending",
 },
-].map((item)=>(
+].map((item:any)=>(
 <div
 key={item.title}
 className="

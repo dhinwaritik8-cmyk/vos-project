@@ -98,7 +98,7 @@ export default function Testimonials({
         <div className="mt-16 grid gap-8 lg:grid-cols-3">
 
 
-          {data.map((item) => (
+          {data.map((item:any)=> (
 
             <div
               key={item.name}
