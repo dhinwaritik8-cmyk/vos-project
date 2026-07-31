@@ -225,7 +225,7 @@ value:layouts.reduce(
 {
 title:"Available Units",
 value:layouts.reduce(
-(total,layout)=>total + (layout.plots?.filter((p:any)=>p.status==="AVAILABLE").length || 0),
+(total:number, layout:any)=> total + (layout.plots?.filter((p:any)=>p.status==="AVAILABLE").length || 0),
 0
 ),
 },
