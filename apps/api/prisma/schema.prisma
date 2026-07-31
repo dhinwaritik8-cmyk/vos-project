@@ -13,38 +13,31 @@ model Organization {
   code      String   @unique
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-
-  branches Branch[]
-  users    User[]
-  setting  Setting?
+  branches  Branch[]
+  setting   Setting?
+  users     User[]
 }
 
 model Setting {
-  id             String  @id @default(cuid())
-  organizationId String? @unique
-
-  companyName String
-  logo        String?
-  favicon     String?
-
-  phone   String?
-  email   String?
-  website String?
-  address String?
-
-  facebook  String?
-  instagram String?
-  linkedin  String?
-  youtube   String?
-  whatsapp  String?
-
+  id             String        @id @default(cuid())
+  organizationId String?       @unique
+  companyName    String
+  logo           String?
+  favicon        String?
+  phone          String?
+  email          String?
+  website        String?
+  address        String?
+  facebook       String?
+  instagram      String?
+  linkedin       String?
+  youtube        String?
+  whatsapp       String?
   seoTitle       String?
   seoDescription String?
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  organization Organization? @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  organization   Organization? @relation(fields: [organizationId], references: [id], onDelete: Cascade)
 }
 
 model Branch {
@@ -71,6 +64,7 @@ model User {
   branchId       String?
   createdAt      DateTime       @default(now())
   updatedAt      DateTime       @updatedAt
+  bookings       Booking[]
   favourites     Favourite[]
   assignedLeads  Lead[]         @relation("AgentLeads")
   leads          Lead[]         @relation("CustomerLeads")
@@ -82,7 +76,6 @@ model User {
   branch         Branch?        @relation(fields: [branchId], references: [id])
   organization   Organization?  @relation(fields: [organizationId], references: [id])
   permissions    Permission[]   @relation("PermissionToUser")
-  bookings       Booking[]
 }
 
 model RefreshToken {
@@ -98,8 +91,7 @@ model Permission {
   id        String   @id @default(cuid())
   name      String   @unique
   createdAt DateTime @default(now())
-
-  users User[] @relation("PermissionToUser")
+  users     User[]   @relation("PermissionToUser")
 }
 
 model Property {
@@ -124,380 +116,222 @@ model Property {
   floors      Int?
   projectId   String?
   subType     String?
+  enquiries   Enquiry[]
   favourites  Favourite[]
   leads       Lead[]
   media       Media[]
+  plots       Plot[]
   agent       User?          @relation(fields: [agentId], references: [id])
   project     Project?       @relation(fields: [projectId], references: [id])
   views       PropertyView[]
   reviews     Review[]
-  plots       Plot[]
-  enquiries   Enquiry[]
 
   @@unique([projectId, title])
 }
 
 model Project {
-  id       String    @id @default(cuid())
-  bookings Booking[]
-  name     String
-
-  slug String @unique
-
+  id               String          @id @default(cuid())
+  name             String
+  description      String
+  brochureUrl      String?
+  reraApproved     Boolean         @default(false)
+  launchDate       DateTime?
+  completionDate   DateTime?
+  location         String
+  developerName    String?
+  totalUnits       Int?
+  availableUnits   Int?
+  totalArea        Float?
+  priceRangeMin    Float?
+  priceRangeMax    Float?
+  reraNumber       String?
+  projectStatus    String?
+  projectType      String?
+  amenities        String[]        @default([])
+  images           String[]        @default([])
+  agentId          String?
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+  city             String?
+  heroImage        String?
+  highlights       String[]        @default([])
+  isFeatured       Boolean         @default(false)
+  isPublished      Boolean         @default(false)
+  latitude         Float?
+  longitude        Float?
+  seoDescription   String?
+  seoTitle         String?
   shortDescription String?
-
-  description String
-
-  location String
-
-  city String?
-
-  state String?
-
-  latitude Float?
-
-  longitude Float?
-
-  developerName String?
-
-  totalUnits Int?
-
-  availableUnits Int?
-
-  totalArea Float?
-
-  priceRangeMin Float?
-
-  priceRangeMax Float?
-
-  reraNumber String?
-
-  reraApproved Boolean @default(false)
-
-  launchDate DateTime?
-
-  completionDate DateTime?
-
-  brochureUrl String?
-
-  walkthroughUrl String?
-
-  virtualTourUrl String?
-
-  heroImage String?
-
-  projectStatus String?
-
-  projectType String?
-
-  amenities String[] @default([])
-
-  highlights String[] @default([])
-
-  images String[] @default([])
-
-  isFeatured Boolean @default(false)
-
-  isPublished Boolean @default(false)
-
-  seoTitle String?
-
-  seoDescription String?
-
-  agentId String?
-
-  createdAt DateTime @default(now())
-
-  updatedAt DateTime @updatedAt
-
-  leads Lead[]
-
-  media Media[]
-
-  agent User? @relation(fields: [agentId], references: [id])
-
-  properties Property[]
-
-  layouts   ProjectLayout[]
-  enquiries Enquiry[]
+  slug             String          @unique
+  state            String?
+  virtualTourUrl   String?
+  walkthroughUrl   String?
+  bookings         Booking[]
+  enquiries        Enquiry[]
+  leads            Lead[]
+  media            Media[]
+  agent            User?           @relation(fields: [agentId], references: [id])
+  layouts          ProjectLayout[]
+  properties       Property[]
 }
 
 model ProjectLayout {
-  id String @id @default(cuid())
-
+  id        String   @id @default(cuid())
   projectId String
-
-  name String
-
-  mapUrl String?
-
+  name      String
+  mapUrl    String?
   createdAt DateTime @default(now())
-
-  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
-
-  plots Plot[]
+  plots     Plot[]
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
 }
 
 model Plot {
-  id       String    @id @default(cuid())
-  bookings Booking[]
-  layoutId String
-
-  propertyId String?
-
+  id         String        @id @default(cuid())
+  layoutId   String
   plotNumber String
-
-  area Float?
-
-  price Float?
-
-  facing String?
-
-  status PlotStatus @default(AVAILABLE)
-
-  geometry Json?
-
-  layout ProjectLayout @relation(fields: [layoutId], references: [id], onDelete: Cascade)
-
-  property Property? @relation(fields: [propertyId], references: [id], onDelete: SetNull)
-
-  leads Lead[]
-}
-
-enum PlotStatus {
-  AVAILABLE
-
-  HOLD
-
-  BOOKED
-
-  SOLD
+  area       Float?
+  price      Float?
+  facing     String?
+  status     PlotStatus    @default(AVAILABLE)
+  geometry   Json?
+  propertyId String?
+  bookings   Booking[]
+  leads      Lead[]
+  layout     ProjectLayout @relation(fields: [layoutId], references: [id], onDelete: Cascade)
+  property   Property?     @relation(fields: [propertyId], references: [id])
 }
 
 model Media {
-  id String @id @default(cuid())
-
-  url String
-
-  fileName String?
-
+  id           String        @id @default(cuid())
+  type         MediaType
+  url          String
+  propertyId   String?
+  projectId    String?
+  createdAt    DateTime      @default(now())
+  category     MediaCategory @default(GENERAL)
+  fileName     String?
+  mimeType     String?
   originalName String?
-
-  mimeType String?
-
-  size Int?
-
-  type MediaType
-
-  category MediaCategory @default(GENERAL)
-
-  propertyId String?
-
-  projectId String?
-
-  createdAt DateTime @default(now())
-
-  project Project? @relation(fields: [projectId], references: [id], onDelete: Cascade)
-
-  property Property? @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  size         Int?
+  project      Project?      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  property     Property?     @relation(fields: [propertyId], references: [id], onDelete: Cascade)
 }
 
 model Lead {
-  id           String   @id @default(cuid())
-  booking      Booking?
+  id           String           @id @default(cuid())
   customerName String
-
-  mobile String
-
-  email String?
-
-  message String?
-
-  source LeadSource @default(WEBSITE)
-
-  priority LeadPriority @default(MEDIUM)
-
-  status LeadStatus @default(NEW)
-
-  propertyId String?
-
-  projectId String?
-
-  plotId String?
-
-  userId String?
-
-  agentId String?
-
-  createdAt DateTime @default(now())
-
-  updatedAt DateTime @updatedAt
-
-  agent User? @relation("AgentLeads", fields: [agentId], references: [id])
-
-  user User? @relation("CustomerLeads", fields: [userId], references: [id])
-
-  project Project? @relation(fields: [projectId], references: [id], onDelete: Cascade)
-
-  property Property? @relation(fields: [propertyId], references: [id], onDelete: Cascade)
-
-  plot Plot? @relation(fields: [plotId], references: [id], onDelete: Cascade)
-
-  activities LeadActivity[]
-
-  followUps LeadFollowUp[]
-
-  notes LeadNote[]
-
-  assignments LeadAssignment[]
-
-  siteVisits SiteVisit[]
+  mobile       String
+  email        String?
+  message      String?
+  status       LeadStatus       @default(NEW)
+  propertyId   String?
+  projectId    String?
+  userId       String?
+  agentId      String?
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+  plotId       String?
+  priority     LeadPriority     @default(MEDIUM)
+  source       LeadSource       @default(WEBSITE)
+  booking      Booking?
+  agent        User?            @relation("AgentLeads", fields: [agentId], references: [id])
+  plot         Plot?            @relation(fields: [plotId], references: [id], onDelete: Cascade)
+  project      Project?         @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  property     Property?        @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  user         User?            @relation("CustomerLeads", fields: [userId], references: [id])
+  activities   LeadActivity[]
+  assignments  LeadAssignment[]
+  followUps    LeadFollowUp[]
+  notes        LeadNote[]
+  siteVisits   SiteVisit[]
 }
 
 model LeadAssignment {
-  id String @id @default(cuid())
-
-  leadId String
-
-  agentId String
-
+  id         String   @id @default(cuid())
+  leadId     String
+  agentId    String
   assignedBy String?
-
-  createdAt DateTime @default(now())
-
-  lead Lead @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+  lead       Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
 }
 
 model LeadNote {
-  id String @id @default(cuid())
-
-  leadId String
-
-  userId String?
-
-  note String
-
+  id        String   @id @default(cuid())
+  leadId    String
+  userId    String?
+  note      String
   createdAt DateTime @default(now())
-
-  lead Lead @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  lead      Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
 }
 
 model SiteVisit {
-  id String @id @default(cuid())
-
-  leadId String
-
-  agentId String?
-
+  id          String          @id @default(cuid())
+  leadId      String
+  agentId     String?
   scheduledAt DateTime
-
-  status SiteVisitStatus @default(SCHEDULED)
-
-  notes String?
-
-  createdAt DateTime @default(now())
-
-  updatedAt DateTime @updatedAt
-
-  lead Lead @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  status      SiteVisitStatus @default(SCHEDULED)
+  notes       String?
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  lead        Lead            @relation(fields: [leadId], references: [id], onDelete: Cascade)
 }
 
 model LeadActivity {
-  id String @id @default(cuid())
-
-  leadId String
-
-  type String
-
-  message String?
-
+  id        String   @id @default(cuid())
+  leadId    String
+  type      String
+  message   String?
   createdBy String?
-
   createdAt DateTime @default(now())
-
-  lead Lead @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  lead      Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
 }
 
 model LeadFollowUp {
-  id String @id @default(cuid())
-
-  leadId String
-
-  note String?
-
+  id           String   @id @default(cuid())
+  leadId       String
+  note         String?
   followUpDate DateTime
-
-  status String @default("PENDING")
-
-  createdBy String?
-
-  createdAt DateTime @default(now())
-
-  updatedAt DateTime @updatedAt
-
-  lead Lead @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  status       String   @default("PENDING")
+  createdBy    String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  lead         Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
 }
 
 model Booking {
   id            String           @id @default(cuid())
-  payments      BookingPayment[]
   bookingNumber String           @unique
-
-  leadId String @unique
-
-  customerId String?
-
-  projectId String?
-
-  plotId String?
-
+  leadId        String           @unique
+  customerId    String?
+  projectId     String?
+  plotId        String?
   bookingAmount Float
-
-  totalAmount Float
-
-  status BookingStatus @default(PENDING)
-
-  bookingDate DateTime @default(now())
-
-  notes String?
-
-  createdAt DateTime @default(now())
-
-  updatedAt DateTime @updatedAt
-
-  lead Lead @relation(fields: [leadId], references: [id], onDelete: Cascade)
-
-  customer User? @relation(fields: [customerId], references: [id])
-
-  project Project? @relation(fields: [projectId], references: [id])
-
-  plot Plot? @relation(fields: [plotId], references: [id])
+  totalAmount   Float
+  status        BookingStatus    @default(PENDING)
+  bookingDate   DateTime         @default(now())
+  notes         String?
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+  customer      User?            @relation(fields: [customerId], references: [id])
+  lead          Lead             @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  plot          Plot?            @relation(fields: [plotId], references: [id])
+  project       Project?         @relation(fields: [projectId], references: [id])
+  payments      BookingPayment[]
 }
 
 model BookingPayment {
-  id String @id @default(cuid())
-
-  bookingId String
-
-  amount Float
-
-  paymentDate DateTime @default(now())
-
-  paymentMode PaymentMode
-
+  id            String      @id @default(cuid())
+  bookingId     String
+  amount        Float
+  paymentDate   DateTime    @default(now())
+  paymentMode   PaymentMode
   transactionId String?
-
   receiptNumber String?
-
-  notes String?
-
-  createdBy String?
-
-  createdAt DateTime @default(now())
-
-  updatedAt DateTime @updatedAt
-
-  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  notes         String?
+  createdBy     String?
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  booking       Booking     @relation(fields: [bookingId], references: [id], onDelete: Cascade)
 }
 
 model Favourite {
@@ -534,6 +368,28 @@ model Review {
   @@unique([userId, propertyId])
 }
 
+model Enquiry {
+  id         String        @id @default(cuid())
+  name       String
+  mobile     String
+  email      String?
+  message    String?
+  source     String        @default("WEBSITE")
+  projectId  String?
+  propertyId String?
+  status     EnquiryStatus @default(NEW)
+  createdAt  DateTime      @default(now())
+  project    Project?      @relation(fields: [projectId], references: [id])
+  property   Property?     @relation(fields: [propertyId], references: [id])
+}
+
+enum PlotStatus {
+  AVAILABLE
+  HOLD
+  BOOKED
+  SOLD
+}
+
 enum UserStatus {
   ACTIVE
   INACTIVE
@@ -564,8 +420,8 @@ enum PropertyType {
 enum PropertyStatus {
   AVAILABLE
   SOLD
-  HOLD
   RENTED
+  HOLD
 }
 
 enum MediaType {
@@ -588,47 +444,32 @@ enum LeadStatus {
 
 enum LeadSource {
   WEBSITE
-
   PROPERTY_PAGE
-
   PROJECT_PAGE
-
   WHATSAPP
-
   PHONE
-
   MANUAL
-
   ADVERTISEMENT
 }
 
 enum EnquiryStatus {
   NEW
-
   CONTACTED
-
   CONVERTED
-
   CLOSED
 }
 
 enum LeadPriority {
   LOW
-
   MEDIUM
-
   HIGH
-
   URGENT
 }
 
 enum SiteVisitStatus {
   SCHEDULED
-
   COMPLETED
-
   CANCELLED
-
   RESCHEDULED
 }
 
@@ -649,58 +490,18 @@ enum PaymentMode {
 
 enum MediaCategory {
   GENERAL
-
   LOGO
-
   FAVICON
-
   HERO
-
   ABOUT
-
   PROJECT_COVER
-
   PROJECT_GALLERY
-
   PROJECT_VIDEO
-
   WALKTHROUGH
-
   VIRTUAL_TOUR
-
   MODEL_3D
-
   BROCHURE
-
   PROPERTY_IMAGE
-
   PROPERTY_VIDEO
-
   FLOOR_PLAN
-}
-
-model Enquiry {
-  id String @id @default(cuid())
-
-  name String
-
-  mobile String
-
-  email String?
-
-  message String?
-
-  source String @default("WEBSITE")
-
-  projectId String?
-
-  propertyId String?
-
-  status EnquiryStatus @default(NEW)
-
-  createdAt DateTime @default(now())
-
-  project Project? @relation(fields: [projectId], references: [id], onDelete: SetNull)
-
-  property Property? @relation(fields: [propertyId], references: [id], onDelete: SetNull)
 }

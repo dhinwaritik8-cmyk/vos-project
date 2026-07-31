@@ -12,7 +12,10 @@ async function bootstrap() {
 
   app.setGlobalPrefix('api');
   app.enableCors({
-  origin: true,
+  origin: [
+    "http://localhost:3000",
+    process.env.FRONTEND_URL,
+  ],
   credentials: true,
 });
 
@@ -30,10 +33,12 @@ async function bootstrap() {
     new ValidationPipe(),
   );
 
-  await app.listen(3005);
+  const port = Number(process.env.PORT) || 3005;
+
+  await app.listen(port);
 
   console.log(
-    `🚀 API running on http://localhost:3005/api`,
+    `🚀 API running on port ${port}`,
   );
 }
 
