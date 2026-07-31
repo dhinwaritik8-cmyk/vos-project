@@ -45,7 +45,6 @@ roles:["SUPER_ADMIN"],
 name:"Leads",
 href:"/leads",
 
-href:"/enquiries",
 icon:UserGroupIcon,
 roles:["SUPER_ADMIN"],
 },
