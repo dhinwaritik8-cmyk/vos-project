@@ -1,0 +1,2 @@
+-- Media schema already exists in database.
+-- This migration only syncs Prisma history.

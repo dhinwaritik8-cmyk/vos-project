@@ -1,0 +1,584 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Organization {
+  id        String   @id @default(cuid())
+  name      String
+  code      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  branches Branch[]
+  users    User[]
+  setting  Setting?
+}
+
+model Setting {
+  id             String @id @default(cuid())
+  organizationId String @unique
+
+  companyName String
+  logo        String?
+  favicon     String?
+
+  phone   String?
+  email   String?
+  website String?
+  address String?
+
+  facebook  String?
+  instagram String?
+  linkedin  String?
+  youtube   String?
+  whatsapp  String?
+
+  seoTitle       String?
+  seoDescription String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+}
+
+model Branch {
+  id             String       @id @default(cuid())
+  name           String
+  code           String
+  organizationId String
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  organization   Organization @relation(fields: [organizationId], references: [id])
+  users          User[]
+}
+
+model User {
+  id             String         @id @default(cuid())
+  firstName      String
+  lastName       String?
+  email          String         @unique
+  mobile         String?        @unique
+  password       String
+  status         UserStatus     @default(ACTIVE)
+  role           UserRole       @default(EMPLOYEE)
+  organizationId String?
+  branchId       String?
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  favourites     Favourite[]
+  assignedLeads  Lead[]         @relation("AgentLeads")
+  leads          Lead[]         @relation("CustomerLeads")
+  projects       Project[]
+  properties     Property[]
+  propertyViews  PropertyView[]
+  refreshTokens  RefreshToken[]
+  reviews        Review[]
+  branch         Branch?        @relation(fields: [branchId], references: [id])
+  organization   Organization?  @relation(fields: [organizationId], references: [id])
+  permissions    Permission[]   @relation("PermissionToUser")
+  bookings       Booking[]
+}
+
+model RefreshToken {
+  id        String   @id @default(cuid())
+  token     String
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Permission {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  createdAt DateTime @default(now())
+  users     User[]   @relation("PermissionToUser")
+}
+
+model Property {
+  id          String         @id @default(cuid())
+  title       String
+  description String
+  price       Float
+  location    String
+  type        PropertyType
+  status      PropertyStatus
+  bedrooms    Int?
+  bathrooms   Int?
+  area        Float?
+  images      String[]       @default([])
+  agentId     String?
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  amenities   String[]       @default([])
+  category    String?
+  facing      String?
+  floorNumber Int?
+  floors      Int?
+  projectId   String?
+  subType     String?
+  favourites  Favourite[]
+  leads       Lead[]
+  media       Media[]
+  agent       User?          @relation(fields: [agentId], references: [id])
+  project     Project?       @relation(fields: [projectId], references: [id])
+  views       PropertyView[]
+  reviews     Review[]
+  plots       Plot[]
+
+  @@unique([projectId, title])
+}
+
+model Project {
+  id       String    @id @default(cuid())
+  bookings Booking[]
+  name     String
+
+  slug String @unique
+
+  shortDescription String?
+
+  description String
+
+  location String
+
+  city String?
+
+  state String?
+
+  latitude Float?
+
+  longitude Float?
+
+  developerName String?
+
+  totalUnits Int?
+
+  availableUnits Int?
+
+  totalArea Float?
+
+  priceRangeMin Float?
+
+  priceRangeMax Float?
+
+  reraNumber String?
+
+  reraApproved Boolean @default(false)
+
+  launchDate DateTime?
+
+  completionDate DateTime?
+
+  brochureUrl String?
+
+  walkthroughUrl String?
+
+  virtualTourUrl String?
+
+  heroImage String?
+
+  projectStatus String?
+
+  projectType String?
+
+  amenities String[] @default([])
+
+  highlights String[] @default([])
+
+  images String[] @default([])
+
+  isFeatured Boolean @default(false)
+
+  isPublished Boolean @default(false)
+
+  seoTitle String?
+
+  seoDescription String?
+
+  agentId String?
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  leads Lead[]
+
+  media Media[]
+
+  agent User? @relation(fields: [agentId], references: [id])
+
+  properties Property[]
+
+  layouts ProjectLayout[]
+}
+
+model ProjectLayout {
+  id String @id @default(cuid())
+
+  projectId String
+
+  name String
+
+  mapUrl String?
+
+  createdAt DateTime @default(now())
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  plots Plot[]
+}
+
+model Plot {
+  id       String    @id @default(cuid())
+  bookings Booking[]
+  layoutId String
+
+  propertyId String?
+
+  plotNumber String
+
+  area Float?
+
+  price Float?
+
+  facing String?
+
+  status PlotStatus @default(AVAILABLE)
+
+  geometry Json?
+
+  layout ProjectLayout @relation(fields: [layoutId], references: [id], onDelete: Cascade)
+
+  property Property? @relation(fields: [propertyId], references: [id], onDelete: SetNull)
+
+  leads Lead[]
+}
+
+enum PlotStatus {
+  AVAILABLE
+
+  HOLD
+
+  BOOKED
+
+  SOLD
+}
+
+model Media {
+  id         String    @id @default(cuid())
+  type       MediaType
+  url        String
+  propertyId String?
+  projectId  String?
+  createdAt  DateTime  @default(now())
+  project    Project?  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  property   Property? @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+}
+
+model Lead {
+  id           String   @id @default(cuid())
+  booking      Booking?
+  customerName String
+
+  mobile String
+
+  email String?
+
+  message String?
+
+  source LeadSource @default(WEBSITE)
+
+  priority LeadPriority @default(MEDIUM)
+
+  status LeadStatus @default(NEW)
+
+  propertyId String?
+
+  projectId String?
+
+  plotId String?
+
+  userId String?
+
+  agentId String?
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  agent User? @relation("AgentLeads", fields: [agentId], references: [id])
+
+  user User? @relation("CustomerLeads", fields: [userId], references: [id])
+
+  project Project? @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  property Property? @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+
+  plot Plot? @relation(fields: [plotId], references: [id], onDelete: Cascade)
+
+  activities LeadActivity[]
+
+  followUps LeadFollowUp[]
+
+  notes LeadNote[]
+
+  assignments LeadAssignment[]
+
+  siteVisits SiteVisit[]
+}
+
+model LeadAssignment {
+  id String @id @default(cuid())
+
+  leadId String
+
+  agentId String
+
+  assignedBy String?
+
+  createdAt DateTime @default(now())
+
+  lead Lead @relation(fields: [leadId], references: [id], onDelete: Cascade)
+}
+
+model LeadNote {
+  id String @id @default(cuid())
+
+  leadId String
+
+  userId String?
+
+  note String
+
+  createdAt DateTime @default(now())
+
+  lead Lead @relation(fields: [leadId], references: [id], onDelete: Cascade)
+}
+
+model SiteVisit {
+  id String @id @default(cuid())
+
+  leadId String
+
+  agentId String?
+
+  scheduledAt DateTime
+
+  status SiteVisitStatus @default(SCHEDULED)
+
+  notes String?
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  lead Lead @relation(fields: [leadId], references: [id], onDelete: Cascade)
+}
+
+model LeadActivity {
+  id String @id @default(cuid())
+
+  leadId String
+
+  type String
+
+  message String?
+
+  createdBy String?
+
+  createdAt DateTime @default(now())
+
+  lead Lead @relation(fields: [leadId], references: [id], onDelete: Cascade)
+}
+
+model LeadFollowUp {
+  id String @id @default(cuid())
+
+  leadId String
+
+  note String?
+
+  followUpDate DateTime
+
+  status String @default("PENDING")
+
+  createdBy String?
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  lead Lead @relation(fields: [leadId], references: [id], onDelete: Cascade)
+}
+
+model Booking {
+  id String @id @default(cuid())
+
+  bookingNumber String @unique
+
+  leadId String @unique
+
+  customerId String
+
+  projectId String?
+
+  plotId String?
+
+  bookingAmount Float
+
+  totalAmount Float
+
+  status BookingStatus @default(PENDING)
+
+  bookingDate DateTime @default(now())
+
+  notes String?
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  lead Lead @relation(fields: [leadId], references: [id], onDelete: Cascade)
+
+  customer User @relation(fields: [customerId], references: [id])
+
+  project Project? @relation(fields: [projectId], references: [id])
+
+  plot Plot? @relation(fields: [plotId], references: [id])
+}
+
+model Favourite {
+  id         String   @id @default(cuid())
+  userId     String
+  propertyId String
+  createdAt  DateTime @default(now())
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, propertyId])
+}
+
+model PropertyView {
+  id         String   @id @default(cuid())
+  propertyId String
+  userId     String?
+  ipAddress  String?
+  createdAt  DateTime @default(now())
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  user       User?    @relation(fields: [userId], references: [id])
+}
+
+model Review {
+  id         String   @id @default(cuid())
+  rating     Int
+  comment    String?
+  userId     String
+  propertyId String
+  createdAt  DateTime @default(now())
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, propertyId])
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+  BLOCKED
+}
+
+enum UserRole {
+  SUPER_ADMIN
+  ADMIN
+  MANAGER
+  EMPLOYEE
+  CUSTOMER
+}
+
+enum PropertyType {
+  VILLA
+  APARTMENT
+  FLAT
+  PLOT
+  LAND
+  FARM_HOUSE
+  OFFICE
+  SHOP
+  WAREHOUSE
+  COMMERCIAL
+}
+
+enum PropertyStatus {
+  AVAILABLE
+  SOLD
+  HOLD
+  RENTED
+}
+
+enum MediaType {
+  IMAGE
+  VIDEO
+  VIRTUAL_TOUR
+  MODEL_3D
+  FLOOR_PLAN
+  BROCHURE
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  SITE_VISIT
+  NEGOTIATION
+  BOOKED
+  LOST
+}
+
+enum LeadSource {
+  WEBSITE
+
+  PROPERTY_PAGE
+
+  PROJECT_PAGE
+
+  WHATSAPP
+
+  PHONE
+
+  MANUAL
+
+  ADVERTISEMENT
+}
+
+enum LeadPriority {
+  LOW
+
+  MEDIUM
+
+  HIGH
+
+  URGENT
+}
+
+enum SiteVisitStatus {
+  SCHEDULED
+
+  COMPLETED
+
+  CANCELLED
+
+  RESCHEDULED
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}

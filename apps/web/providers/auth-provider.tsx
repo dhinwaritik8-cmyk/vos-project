@@ -1,0 +1,110 @@
+"use client";
+
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
+
+import authService from "@/services/auth.service";
+import { useAuthStore } from "@/store/auth.store";
+
+interface AuthProviderProps {
+  children: React.ReactNode;
+}
+
+const AuthContext =
+  createContext<boolean>(false);
+
+export function AuthProvider({
+  children,
+}: AuthProviderProps) {
+  const {
+    user,
+    refreshToken,
+    restore,
+    logout,
+    setLoading,
+  } = useAuthStore();
+
+  const [ready, setReady] =
+    useState(false);
+
+  useEffect(() => {
+    let mounted = true;
+
+    const bootstrap = async () => {
+      try {
+        setLoading(true);
+
+        if (!refreshToken) {
+          if (mounted) {
+            setLoading(false);
+            setReady(true);
+          }
+          return;
+        }
+
+        const tokens =
+          await authService.refresh(
+            refreshToken,
+          );
+
+        const currentUser =
+          await authService.me(
+            tokens.accessToken,
+          );
+
+        if (!mounted) return;
+
+        restore(
+          currentUser,
+          tokens.accessToken,
+          tokens.refreshToken,
+        );
+      } catch (err) {
+        console.error(
+          "Session restore failed",
+          err,
+        );
+
+        if (mounted) {
+          logout();
+        }
+      } finally {
+        if (mounted) {
+          setLoading(false);
+          setReady(true);
+        }
+      }
+    };
+
+    bootstrap();
+
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  if (!ready) {
+    return (
+      <div className="flex h-screen items-center justify-center">
+        <div className="text-lg font-medium">
+          Loading...
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <AuthContext.Provider
+      value={!!user}
+    >
+      {children}
+    </AuthContext.Provider>
+  );
+}
+
+export const useAuth = () =>
+  useContext(AuthContext);
