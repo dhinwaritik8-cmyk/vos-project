@@ -218,7 +218,7 @@ className="absolute inset-0 h-full w-full object-cover"
 {
 title:"Total Units",
 value:layouts.reduce(
-(total,layout)=>total + (layout.plots?.length || 0),
+(total:number, layout:any)=> total + (layout.plots?.length || 0),
 0
 ),
 },
