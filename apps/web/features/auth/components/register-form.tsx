@@ -35,7 +35,11 @@ export function RegisterForm(){
       onSubmit={
         handleSubmit(
           (data)=>
-            mutation.mutate(data)
+            mutation.mutate({
+              ...data,
+              lastName: data.lastName ?? "",
+              mobile: data.mobile ?? "",
+            })
         )
       }
       className="space-y-4"
