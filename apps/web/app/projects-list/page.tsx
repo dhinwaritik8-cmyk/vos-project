@@ -75,7 +75,7 @@ export default async function ProjectsPage() {
           <div className="grid gap-8 lg:grid-cols-3">
 
 
-            {projects.map((project)=>(
+            {projects.map((project:any)=>(
 
 
               <div
