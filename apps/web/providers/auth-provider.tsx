@@ -49,15 +49,17 @@ export function AuthProvider({
           return;
         }
 
+        console.log("CALLING REFRESH");
+
         const tokens =
-          console.log("CALLING REFRESH");
-        await authService.refresh(
+          await authService.refresh(
             refreshToken,
           );
 
+        console.log("CALLING ME");
+
         const currentUser =
-          console.log("CALLING ME");
-        await authService.me(
+          await authService.me(
             tokens.accessToken,
           );
 
