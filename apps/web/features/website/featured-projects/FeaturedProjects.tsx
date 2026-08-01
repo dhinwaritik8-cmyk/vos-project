@@ -32,7 +32,14 @@ export default function FeaturedProjects() {
 
       const data = await res.json();
 
+      console.log("PROJECT API STATUS:", res.status);
       console.log("PROJECT API RESPONSE:", data);
+      console.log("IS ARRAY:", Array.isArray(data));
+
+      if (!Array.isArray(data)) {
+        console.log("DATA.PROJECTS:", data?.projects);
+        console.log("DATA.DATA:", data?.data);
+      }
 
       return Array.isArray(data)
         ? data
