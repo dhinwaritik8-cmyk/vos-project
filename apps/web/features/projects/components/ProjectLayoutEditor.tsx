@@ -55,7 +55,7 @@ height:600,
 
 const [image] =
 useImage(
-`http://localhost:3005${layout.mapUrl}`
+`${process.env.NEXT_PUBLIC_MEDIA_URL}${layout.mapUrl}`
 );
 
 
@@ -147,7 +147,7 @@ async function loadProperties(){
 const res =
 await fetch(
 
-`http://localhost:3005/api/properties/project/${projectId}`
+`${process.env.NEXT_PUBLIC_API_URL}/properties/project/${projectId}`
 
 );
 
@@ -484,7 +484,7 @@ if(editingPlot){
 
 
 url =
-`http://localhost:3005/api/project-layouts/plot/${editingPlot.id}`;
+`${process.env.NEXT_PUBLIC_API_URL}/project-layouts/plot/${editingPlot.id}`;
 
 
 method =
@@ -496,7 +496,7 @@ else{
 
 
 url =
-`http://localhost:3005/api/project-layouts/${layout.id}/plots`;
+`${process.env.NEXT_PUBLIC_API_URL}/project-layouts/${layout.id}/plots`;
 
 
 method =

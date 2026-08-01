@@ -58,7 +58,7 @@ useState<any>(null);
 
 const [image] =
 useImage(
-`http://localhost:3005${layout.mapUrl}`
+`${process.env.NEXT_PUBLIC_MEDIA_URL}${layout.mapUrl}`
 );
 
 
@@ -259,7 +259,7 @@ localStorage.getItem("auth-storage") || "{}"
 
 await fetch(
 
-`http://localhost:3005/api/project-layouts/plot/${selected.id}`,
+`${process.env.NEXT_PUBLIC_API_URL}/project-layouts/plot/${selected.id}`,
 
 {
 

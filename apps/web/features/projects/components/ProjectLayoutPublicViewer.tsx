@@ -68,7 +68,7 @@ return (
 
 
 <img
-src={`http://localhost:3005${layout.mapUrl}`}
+src={`${process.env.NEXT_PUBLIC_MEDIA_URL}${layout.mapUrl}`}
 className="w-full"
 />
 
@@ -248,7 +248,7 @@ console.log("SENDING LEAD");
 
 const res =
 await fetch(
-"http://localhost:3005/api/leads/customer",
+"${process.env.NEXT_PUBLIC_API_URL}/leads/customer",
 {
 method:"POST",
 headers:{

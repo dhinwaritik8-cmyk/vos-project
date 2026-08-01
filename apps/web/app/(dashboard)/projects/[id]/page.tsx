@@ -69,7 +69,7 @@ console.log("AUTH STORAGE", auth);
 
 
 const url =
-`http://localhost:3005/api/project-layouts/project/${id}/full`;
+`${process.env.NEXT_PUBLIC_API_URL}/project-layouts/project/${id}/full`;
 
 console.log("LAYOUT API URL:", url);
 
@@ -149,7 +149,7 @@ token ? JSON.parse(token) : null;
 
 
 const res = await fetch(
-    `http://localhost:3005/api/project-layouts/${id}`,
+    `${process.env.NEXT_PUBLIC_API_URL}/project-layouts/${id}`,
     {
       method:"POST",
       headers:{
