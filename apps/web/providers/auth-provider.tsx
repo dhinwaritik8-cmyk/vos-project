@@ -35,24 +35,29 @@ export function AuthProvider({
     let mounted = true;
 
     const bootstrap = async () => {
+      console.log("AUTH BOOTSTRAP START");
+
       try {
         setLoading(true);
 
         if (!refreshToken) {
           if (mounted) {
             setLoading(false);
-            setReady(true);
+            console.log("READY = TRUE");
+          setReady(true);
           }
           return;
         }
 
         const tokens =
-          await authService.refresh(
+          console.log("CALLING REFRESH");
+        await authService.refresh(
             refreshToken,
           );
 
         const currentUser =
-          await authService.me(
+          console.log("CALLING ME");
+        await authService.me(
             tokens.accessToken,
           );
 
@@ -75,6 +80,7 @@ export function AuthProvider({
       } finally {
         if (mounted) {
           setLoading(false);
+          console.log("READY = TRUE");
           setReady(true);
         }
       }
