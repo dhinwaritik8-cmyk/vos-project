@@ -6,10 +6,18 @@ import { HomeResponse } from "@/features/website/hero/types";
 
 export const WebsiteService = {
   async getHome(): Promise<HomeResponse> {
-    const { data } = await api.get(
+    
+console.log("API_BASE =", process.env.NEXT_PUBLIC_API_URL);
+
+const response = await api.get(
+
       `/settings/home`,
     );
 
-    return data;
+    
+console.log("HOME RESPONSE =", response.data);
+
+return response.data;
+
   },
 };
