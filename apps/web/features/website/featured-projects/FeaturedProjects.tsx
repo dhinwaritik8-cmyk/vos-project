@@ -26,24 +26,27 @@ export default function FeaturedProjects() {
 
       console.log("PROJECT PUBLIC URL:", url);
 
+      try {
+
       const res = await fetch(url);
 
       console.log("PROJECT API STATUS:", res.status);
 
       const data = await res.json();
 
-      console.log("PROJECT API STATUS:", res.status);
       console.log("PROJECT API RESPONSE:", data);
-      console.log("IS ARRAY:", Array.isArray(data));
-
-      if (!Array.isArray(data)) {
-        console.log("DATA.PROJECTS:", data?.projects);
-        console.log("DATA.DATA:", data?.data);
-      }
 
       return Array.isArray(data)
         ? data
         : data.projects || data.data || [];
+
+    } catch (err) {
+
+      console.error("PROJECT FETCH ERROR:", err);
+
+      return [];
+
+    }
 
     }
   });
