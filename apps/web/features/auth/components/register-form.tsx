@@ -34,12 +34,17 @@ export function RegisterForm(){
     <form
       onSubmit={
         handleSubmit(
-          (data)=>
+          (data)=>{
+            console.log("REGISTER SUBMIT:", data);
             mutation.mutate({
               ...data,
               lastName: data.lastName ?? "",
               mobile: data.mobile ?? "",
-            })
+            });
+          },
+          (errors)=>{
+            console.error("REGISTER VALIDATION:", errors);
+          }
         )
       }
       className="space-y-4"

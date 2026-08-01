@@ -128,12 +128,12 @@ export default function FeaturedProjects() {
 
 
                   <span className="rounded-full bg-emerald-600 px-4 py-2 text-xs font-semibold">
-                    {project.type}
+                    {project.projectType}
                   </span>
 
 
                   <h3 className="mt-4 text-3xl font-bold">
-                    {project.title}
+                    {project.name}
                   </h3>
 
 
