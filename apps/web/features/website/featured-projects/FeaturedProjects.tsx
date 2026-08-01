@@ -1,8 +1,9 @@
 "use client";
 
+import { useEffect, useState } from "react";
+
 // import Image from "next/image";
 import Link from "next/link";
-import { useQuery } from "@tanstack/react-query";
 
 import {
   ArrowRight,
@@ -15,43 +16,24 @@ import {
 
 export default function FeaturedProjects() {
 
-  const {
-    data: projects = [],
-  } = useQuery({
-    queryKey:["featured-projects", Date.now()],
-    queryFn: async()=>{
+  
+  const [projects, setProjects] = useState<any[]>([]);
 
-      const url =
-        `${process.env.NEXT_PUBLIC_API_URL}/projects/public`;
-
-      console.log("PROJECT PUBLIC URL:", url);
-
-      try {
-
-      const res = await fetch(url);
-
-      console.log("PROJECT API STATUS:", res.status);
+  useEffect(() => {
+    async function load() {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/projects/public`
+      );
 
       const data = await res.json();
 
-      console.log("PROJECT API RESPONSE:", data);
 
-      return Array.isArray(data)
-        ? data
-        : data.projects || data.data || [];
-
-    } catch (err) {
-
-      console.error("PROJECT FETCH ERROR:", err);
-
-      return [];
-
+      setProjects(data);
     }
 
-    }
-  });
+    load();
+  }, []);
 
-  console.log("PROJECTS:", projects);
 
   return (
 
@@ -126,7 +108,6 @@ export default function FeaturedProjects() {
                   }
                   alt={project.name}
                   onError={(e)=>{
-                    console.log("IMAGE FAILED:", e.currentTarget.src);
                   }}
                   className="absolute inset-0 h-full w-full object-cover"
                 />
