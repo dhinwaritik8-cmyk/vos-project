@@ -18,7 +18,7 @@ export default function FeaturedProjects() {
   const {
     data: projects = [],
   } = useQuery({
-    queryKey:["featured-projects"],
+    queryKey:["featured-projects", Date.now()],
     queryFn: async()=>{
 
       const url =
