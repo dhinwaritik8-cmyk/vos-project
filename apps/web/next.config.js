@@ -8,6 +8,11 @@ const nextConfig = {
         port: "3005",
         pathname: "/uploads/**",
       },
+      {
+        protocol: "https",
+        hostname: "vos-project.onrender.com",
+        pathname: "/uploads/**",
+      },
     ],
   },
 };
