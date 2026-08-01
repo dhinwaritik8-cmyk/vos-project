@@ -41,6 +41,8 @@ export default function FeaturedProjects() {
     }
   });
 
+  console.log("PROJECTS:", projects);
+
   return (
 
     <section className="section-padding bg-white">

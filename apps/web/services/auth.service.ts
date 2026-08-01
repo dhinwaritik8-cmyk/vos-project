@@ -21,7 +21,13 @@ const authService = {
     mobile: string;
     password: string;
   }) {
+    console.log("REGISTER REQUEST:", data);
+
     const res = await api.post("/auth/register", data);
+
+    console.log("REGISTER STATUS:", res.status);
+    console.log("REGISTER RESPONSE:", res.data);
+
     return res.data;
   },
 
